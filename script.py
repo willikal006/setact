@@ -261,3 +261,145 @@ def combine_playlists():
         print("Add some songs to your playlist first!")
         return
 
+
+def mark_favorites():
+    """Mark songs as favorites."""
+    global favorites
+
+    print("\n⭐ Mark Favorites")
+    print("-" * 30)
+
+    if not my_playlist:
+        print("Add some songs to your playlist first!")
+        return
+
+    display_songs(my_playlist, "Your Playlist")
+    display_songs(favorites, "Current Favorites")
+
+    print("\nEnter songs to add to favorites (empty line to finish):")
+
+    while True:
+        song = input("  Favorite: ").strip()
+        if not song:
+            break
+
+        # TODO: Check if the song is in my_playlist
+        # YOUR CODE HERE:
+        if song in my_playlist:
+            favorites.add(song)
+            print(f"   ✅ Added '{song}' to favorites!")
+        else:
+            print(f"   ❌ '{song}' is not in your playlist. Add it there first!")
+
+
+
+    def mark_favorites():
+        """Mark songs as favorites."""
+
+
+
+    print("\n⭐ Mark Favorites")
+    print("-" * 30)
+
+    if not my_playlist:
+        print("Add some songs to your playlist first!")
+        return
+
+    display_songs(my_playlist, "Your Playlist")
+    display_songs(favorites, "Current Favorites")
+
+    print("\nEnter songs to add to favorites (empty line to finish):")
+
+    while True:
+        song = input("  Favorite: ").strip()
+        if not song:
+            break
+
+        # TODO: Check if the song is in my_playlist
+        # YOUR CODE HERE:
+        if song in my_playlist:
+            favorites.add(song)
+            print(f"   ✅ Added '{song}' to favorites!")
+        else:
+            print(f"   ❌ '{song}' is not in your playlist. Add it there first!")
+
+    display_songs(favorites, "Your Favorites")
+
+    def view_stats():
+        """Display listening statistics."""
+        print("\n📊 Your Listening Stats")
+        print("-" * 30)
+
+        # Basic stats
+        print(f"📀 Total songs in playlist: {len(my_playlist)}")
+        print(f"⭐ Favorite songs: {len(favorites)}")
+
+        # TODO: Check if favorites is a subset of my_playlist
+        # YOUR CODE HERE:
+        is_valid = favorites.issubset(my_playlist)
+        print(f"✅ Favorites valid (subset): {is_valid}")
+
+        # TODO: Calculate percentage of playlist that are favorites
+        # YOUR CODE HERE:
+        if len(my_playlist) > 0:
+            percent = (len(favorites) / len(my_playlist)) * 100
+            print(f"📈 Favorites Percentage: {percent:.1f}%")
+        else:
+            print("📈 Favorites Percentage: 0% (Playlist empty)")
+
+        # Compare with friends
+        print(f"\n👥 Compared to Friends:")
+        for friend, songs in friends_playlists.items():
+            # TODO: Calculate how many songs you share with each friend
+            # YOUR CODE HERE:
+            common = my_playlist.intersection(songs)  # or my_playlist & songs
+            print(f"   {friend}: {len(common)} songs in common")
+
+            def check_relationships():
+                """Check playlist subset/superset relationships."""
+                print("\n🔍 Playlist Relationships")
+                print("-" * 30)
+
+                if not my_playlist:
+                    print("Add some songs to your playlist first!")
+                    return
+
+                print("Available friends:", ", ".join(friends_playlists.keys()))
+                friend = input("Enter friend's name: ").strip()
+
+                if friend not in friends_playlists:
+                    print(f"❌ {friend} not found!")
+                    return
+
+                friend_songs = friends_playlists[friend]
+
+                print(f"\n📊 Comparing with {friend}:")
+                print(f"   Your songs: {len(my_playlist)}")
+                print(f"   {friend}'s songs: {len(friend_songs)}")
+
+                # TODO: Check various relationships
+                # YOUR CODE HERE:
+
+                # 1. Is my_playlist a subset of friend_songs?
+                if my_playlist.issubset(friend_songs):
+                    print("   ✅ Your playlist is a SUBSET (They have all your songs)")
+                else:
+                    print("   ❌ Your playlist is NOT a subset")
+
+                # 2. Is my_playlist a superset of friend_songs?
+                if my_playlist.issuperset(friend_songs):
+                    print("   ✅ Your playlist is a SUPERSET (You have all their songs)")
+                else:
+                    print("   ❌ Your playlist is NOT a superset")
+
+                # 3. Are they disjoint (no common songs)?
+                if my_playlist.isdisjoint(friend_songs):
+                    print("   ⚪ Playlists are DISJOINT (No overlap)")
+                else:
+                    print("   ⚫ Playlists have overlap")
+
+                # 4. Are they equal?
+                if my_playlist == friend_songs:
+                    print("   👯 Playlists are IDENTICAL")
+                else:
+                    print("   ≠  Playlists are DIFFERENT")
